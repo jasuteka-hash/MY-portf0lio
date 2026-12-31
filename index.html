@@ -34,12 +34,24 @@ a,button{color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
 svg{flex:none;fill:currentColor}
 
 /* 夕暮れ */
-header{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#b8683f}
+header{position:relative;height:84svh;min-height:540px;overflow:hidden;background:#b8683f}
 header video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 header::after{content:"";position:absolute;inset:0;background:linear-gradient(#33222fd9,#33222f73 42%,#33222f00 62%)}
-header div{position:absolute;z-index:1;inset:clamp(36px,9svh,96px) max(5vw,20px) auto}
+header div{position:absolute;z-index:1;inset:clamp(28px,4.500svh,48px) max(5vw,20px) auto}
 h1{font-size:clamp(40px,8.6vw,92px);line-height:1.25}
 header p{margin:20px 0 28px;font-size:17px}
+
+/* 制作一覧 */
+#works{padding-block:clamp(36px,6vw,88px) clamp(56px,8vw,112px)}
+#works h2{margin-bottom:clamp(16px,2.4vw,32px)}
+#works ul{list-style:none}
+#works li{border-top:1px solid #fbeedd47}
+#works li:last-child{border-bottom:1px solid #fbeedd47}
+#works a{display:grid;grid-template-columns:112px 1fr 20px;gap:18px;align-items:center;padding:14px 0;text-decoration:none}
+#works img{width:112px;height:84px;object-fit:cover}
+#works h3{font-size:22px}
+#works p{font-size:15px;line-height:1.6;margin-top:2px}
+#works a:hover h3{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 
 /* 砂漠の昼 */
 #film{background:var(--sand);color:var(--ink)}
@@ -99,6 +111,12 @@ footer{background:var(--night);padding:28px max(5vw,20px);font-size:14px}
 @media(min-width:820px){
  header::after{background:linear-gradient(90deg,#33222fe6,#33222f59 52%,#33222f00)}
  header div{inset:auto auto 14svh max(5vw,20px);max-width:52%}
+ header{height:76svh}
+ #works a{grid-template-columns:200px minmax(0,1fr) minmax(0,1.6fr) 20px;gap:40px;padding:18px 0}
+ #works img{width:200px;height:124px}
+ #works a div{display:contents}
+ #works h3{font-size:32px}
+ #works p{font-size:17px;margin:0}
  #film .in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8%}
  .pin{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:0 max(5vw,20px)}
  .pin canvas{height:92svh;width:auto;aspect-ratio:9/16;order:2}
@@ -125,6 +143,14 @@ footer{background:var(--night);padding:28px max(5vw,20px);font-size:14px}
  </div>
 </header>
 <main>
+<section id="works" class="band"><div class="in">
+ <h2>制作一覧</h2>
+ <ul>
+  <li><a href="#film"><img src="media/s6.jpg" alt=""><div><h3>映像</h3><p>オリジナルCM。馬が車に変わる74秒</p></div><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.5 2.6 11 1.2 19.8 10 11 18.8 9.5 17.4 15.9 11H1V9h14.900z"/></svg></a></li>
+  <li><a href="#web"><img src="media/suiha-pc.jpg" alt=""><div><h3>Webサイト</h3><p>茶寮 翠葉。架空のお店のデザイン見本</p></div><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.5 2.6 11 1.2 19.8 10 11 18.8 9.5 17.4 15.9 11H1V9h14.900z"/></svg></a></li>
+ </ul>
+</div></section>
+
 <section id="film" class="band"><div class="in">
  <div class="play">
   <video id="cm" src="media/film.mp4" poster="media/poster.jpg" preload="none" playsinline></video>
