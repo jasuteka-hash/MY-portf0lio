@@ -69,3 +69,34 @@ footer{padding:64px 40px}}
 h1,h2,dt,.name,.intro p:first-child{font-feature-settings:normal}
 select{background:#eef3e6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%231c2a20' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
 @media (max-width:819px){h1{top:22px;font-size:clamp(30px,8.8vw,54px);letter-spacing:.08em}}
+
+/* 中央配置と改行（<wbr> の所だけで折り返す） */
+body{text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+h2,p,dt,dd{text-wrap:balance}
+.hero .name{left:0;right:0;top:10px}
+h1{left:0;right:0;width:max-content;margin:auto;text-align:left}
+.intro p+p{max-width:none}
+figure.a{margin-right:0}
+figure.b{width:100%;height:52vw}
+dl div{display:block;padding:24px 0}
+dl dd:nth-child(2){color:var(--soft);font-size:16px;margin:4px 0 6px}
+dl dd.p{color:var(--ink);font-size:17px}
+form{margin:auto}
+legend{margin:0 auto 8px;padding:0}
+input[type=date],select{text-align:center;text-align-last:center}
+input[type=date]::-webkit-date-and-time-value{text-align:center}
+select{padding:0 40px}
+@media (max-width:819px){h1{top:68px;font-size:clamp(23px,7.2vw,48px);letter-spacing:.04em}}
+@media (min-width:820px){
+.hero .name{left:62%;top:44px}
+h1{left:62%;top:17%;font-size:clamp(42px,4.200vw,62px)}
+.hero nav{left:calc(62% + 32px);right:32px;width:auto;max-width:400px;margin:auto}
+.intro{display:block;padding:128px 40px}
+.intro p:first-child{margin-bottom:32px}
+.menu{grid-template-rows:auto auto auto}
+figure.a{height:100%;min-height:640px}
+.seat{display:block;padding:120px 40px}
+.seat form{margin-top:44px}
+}
+.intro p:first-child{font-size:clamp(19px,6.3vw,40px)}
+@media (min-width:820px){.hero .name{top:44px}figure.b{height:230px}figure.a{height:auto;min-height:0;position:relative}figure.a img{position:absolute;inset:0}}

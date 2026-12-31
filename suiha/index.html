@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<p class="note"><span>これは架空のお店です。</span><span>実在しません（デザイン見本）</span></p>
+<p class="note"><span>架空の店舗です。</span><span>実在しません（デザイン見本）</span></p>
 <header class="hero">
   <img src="img/pour.jpg" width="1100" height="1650" alt="湯気の立つ急須から、並んだ茶碗へお茶を注ぐ手元" fetchpriority="high">
   <p class="name">茶寮 翠葉</p>
@@ -19,26 +19,26 @@
 </header>
 <main>
   <section class="intro">
-    <p>湯が沸く音を聞きながら、<br>お茶が入るのを待つ。</p>
-    <p>翠葉は、その時間ごと味わっていただく茶寮です。お茶は一杯ずつ、お席の前でお淹れします。</p>
+    <p>湯の沸く音を聴きながら、<br>茶が入る時を待つ。</p>
+    <p>翠葉は、待つ時間も<wbr>味わって頂く茶寮です。<br>お茶は一杯ずつ、<wbr>お席の前で淹れます。</p>
   </section>
   <section id="menu" class="menu">
     <h2>お品書き</h2>
     <figure class="a"><img src="img/wagashi.jpg" width="1000" height="1333" loading="lazy" alt="木皿に並んだ、花の形の練り切り"></figure>
     <figure class="b"><img src="img/matcha.jpg" width="1000" height="667" loading="lazy" alt="抹茶の粉と茶筅、点てた抹茶"></figure>
     <dl>
-      <div><dt>お抹茶</dt><dd class="p">1,800円</dd><dd>石臼で挽いた抹茶を、お席で点てます。</dd></div>
-      <div><dt>季節の生菓子とお茶</dt><dd class="p">2,400円</dd><dd>その月の生菓子に、お好きなお茶を一つ。</dd></div>
-      <div><dt>抹茶ラテ</dt><dd class="p">1,500円</dd><dd>濃いめに点てた抹茶と、温かいミルク。</dd></div>
+      <div><dt>抹茶</dt><dd>石臼で挽いた抹茶を、<wbr>お席で点てます。</dd><dd class="p">1,800円</dd></div>
+      <div><dt>季節の生菓子と日本茶</dt><dd>月替わりの生菓子に、<wbr>お好きな日本茶を添えて。</dd><dd class="p">2,400円</dd></div>
+      <div><dt>抹茶ラテ</dt><dd>濃い目に点てた抹茶と、<wbr>温かい牛乳。</dd><dd class="p">1,500円</dd></div>
     </dl>
   </section>
   <section id="seat" class="seat">
     <div>
-      <h2>席を予約する</h2>
-      <p>11時から18時まで。火曜はお休みです。</p>
+      <h2>席の予約</h2>
+      <p>営業時間 11時から18時<br>定休日 火曜日</p>
     </div>
     <form id="f">
-      <label for="d">日にち</label><input id="d" type="date" required>
+      <label for="d">日付</label><input id="d" type="date" required>
       <fieldset><legend>時間</legend>
         <label><input type="radio" name="t" value="11時" checked><span>11時</span></label>
         <label><input type="radio" name="t" value="13時"><span>13時</span></label>
@@ -52,15 +52,15 @@
 </main>
 <footer>
   <p class="name">茶寮 翠葉</p>
-  <p>このお店は架空のもので、実在しません。お品書き、値段、営業時間も見本です。</p>
-  <p><a href="../#web">JUNのポートフォリオに戻る</a></p>
+  <p>この店舗は架空のもので、<wbr>実在しません。<br>お品書き、価格、営業時間も<wbr>見本です。</p>
+  <p><a href="../#works">JUNの作品一覧に戻る</a></p>
 </footer>
 <script>
 const d=document.getElementById('d'),r=document.getElementById('r'),p=x=>String(x).padStart(2,'0'),iso=x=>x.getFullYear()+'-'+p(x.getMonth()+1)+'-'+p(x.getDate());
 const day=new Date();d.min=iso(day);day.setDate(day.getDate()+1);if(day.getDay()===2)day.setDate(day.getDate()+1);d.value=iso(day);
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const [y,m,a]=d.value.split('-').map(Number),x=new Date(y,m-1,a);
-if(x.getDay()===2){r.textContent='火曜はお休みです。ほかの日をお選びください。';return}
-r.textContent=m+'月'+a+'日 '+document.querySelector('[name=t]:checked').value+'、'+document.getElementById('n').value+'ですね。これは見本なので、予約は送られません。'});
+if(x.getDay()===2){r.innerHTML='火曜日は定休日です。<br>別の日付をお選び下さい。';return}
+r.innerHTML=m+'月'+a+'日 '+document.querySelector('[name=t]:checked').value+'、'+document.getElementById('n').value+'様。<br>見本の為、<wbr>予約は送信されません。'});
 </script>
 </body>
 </html>
