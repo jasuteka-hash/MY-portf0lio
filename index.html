@@ -1,295 +1,220 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowRight, MapPin, Clock, ShoppingBag, Instagram, ChevronRight } from 'lucide-react';
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>JUN｜AIクリエイター</title>
+<meta name="description" content="AIクリエイターJUNの作品集。物語、音楽、エンブレムまで自分で考えたオリジナルCMと、Webサイトを紹介しています。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JUN｜AIクリエイター">
+<meta property="og:description" content="AIクリエイターJUNの作品集。物語、音楽、エンブレムまで自分で考えたオリジナルCMと、Webサイトを紹介しています。">
+<meta property="og:url" content="https://jasuteka-hash.github.io/MY-portf0lio/">
+<meta property="og:image" content="https://jasuteka-hash.github.io/MY-portf0lio/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Mincho";src:url(fonts/mincho.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Gothic";src:url(fonts/gothic.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Gothic";src:url(fonts/gothic-b.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--dusk:#33222f;--sand:#dca86c;--ink:#2b100d;--red:#8a1122;--night:#07131b;--pale:#fbeedd}
+*{box-sizing:border-box;min-width:0}
+::selection{background:var(--red);color:var(--pale)}
+html{scroll-behavior:smooth;scrollbar-color:var(--red) var(--dusk)}
+body{margin:0;color-scheme:dark;background:var(--dusk);color:var(--pale);font:16px/1.85 "Gothic","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+img,video,canvas{display:block;max-width:100%}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+h1,h2,h3{font-family:"Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;line-height:1.35;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+h2{font-size:clamp(30px,5vw,52px)}
+a,button{color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.band{padding:clamp(72px,11vw,150px) max(5vw,20px)}
+.in{max-width:1180px;margin:auto}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 28px;border:0;border-radius:4px;background:var(--red);color:var(--pale);font-weight:700;text-decoration:none;cursor:pointer;transition:background .25s}
+.btn:hover{background:#a81a2e}
+svg{flex:none;fill:currentColor}
 
-// --- Components ---
+/* 夕暮れ */
+header{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#b8683f}
+header video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(#33222fd9,#33222f73 42%,#33222f00 62%)}
+header div{position:absolute;z-index:1;inset:clamp(36px,9svh,96px) max(5vw,20px) auto}
+h1{font-size:clamp(40px,8.6vw,92px);line-height:1.25}
+header p{margin:20px 0 28px;font-size:17px}
 
-const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+/* 砂漠の昼 */
+#film{background:var(--sand);color:var(--ink)}
+#film .in{display:grid;gap:44px;align-items:center}
+.play{position:relative;width:min(100%,400px);margin:auto;aspect-ratio:9/16;background:#000;box-shadow:0 30px 60px -20px #2b100d99}
+.play video{width:100%;height:100%;object-fit:cover}
+.play button{position:absolute;inset:0;width:100%;display:grid;place-content:center;justify-items:center;gap:14px;border:0;background:#2b100d59;color:var(--pale);font-weight:700;cursor:pointer;transition:background .3s}
+.play button:hover{background:#2b100d26}
+.play svg{width:84px;height:84px;filter:drop-shadow(0 4px 14px #0007)}
+#film p{margin:22px 0 34px;max-width:34em}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;border-bottom:1px solid #2b100d55}
+dt,dd{padding:13px 0;border-top:1px solid #2b100d55}
+dt{font-weight:700;padding-right:26px}
 
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+/* 変形 */
+#turn{height:420svh;background:linear-gradient(var(--sand),#7d4526 14%,#5c2d1c 86%,var(--dusk));position:relative}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.pin canvas{width:100%;height:100%;object-fit:cover;background:#b9804d url(seq/01.jpg) center/cover}
+.say{position:absolute;inset:auto 0 0;padding:120px max(5vw,20px) clamp(40px,9svh,90px);background:linear-gradient(#2b100d00,#2b100dd9 60%);color:var(--pale)}
+.say ol{list-style:none;margin:0;padding:0;display:grid}
+.say li{grid-area:1/1;opacity:0;filter:blur(10px);transform:translateX(40px);transition:opacity .5s,filter .5s,transform .6s cubic-bezier(.16,1,.3,1)}
+.say li.past{transform:translateX(-40px)}
+.say li.on{opacity:1;filter:none;transform:none}
+.say p{margin-top:8px}
 
-  const navLinks = [
-    { name: 'Philosophy', href: '#philosophy' },
-    { name: 'Tea & Menu', href: '#menu' },
-    { name: 'Space', href: '#space' },
-    { name: 'Shop', href: '#shop' },
-  ];
+/* 物語 */
+#story{padding-inline:0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;padding:0 max(5vw,20px);margin-bottom:34px}
+.nav{display:flex;gap:10px}
+.nav button{width:52px;height:52px;display:grid;place-items:center;border:1px solid #fbeedd88;border-radius:4px;background:none;cursor:pointer}
+.nav button:hover{background:var(--red);border-color:var(--red)}
+#reel{list-style:none;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,20px);padding:0 max(5vw,20px) 18px;scrollbar-width:thin}
+#reel li{flex:0 0 min(68vw,300px);scroll-snap-align:start}
+#reel img{width:100%;aspect-ratio:9/14;object-fit:cover;margin-bottom:14px}
 
-  return (
-    <nav className={`fixed w-full z-50 transition-all duration-500 ${isScrolled ? 'bg-white/90 backdrop-blur-md py-4 shadow-sm' : 'bg-transparent py-8'}`}>
-      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-        <div className={`text-2xl font-serif tracking-widest transition-colors duration-300 ${isScrolled ? 'text-zinc-900' : 'text-white'}`}>
-          茶寮 翠葉
-        </div>
-        
-        {/* Desktop Links */}
-        <div className="hidden md:flex items-center space-x-10">
-          {navLinks.map((link) => (
-            <a 
-              key={link.name} 
-              href={link.href} 
-              className={`text-sm tracking-widest hover:opacity-60 transition-opacity ${isScrolled ? 'text-zinc-800' : 'text-white'}`}
-            >
-              {link.name}
-            </a>
-          ))}
-          <button className="bg-emerald-900 text-white px-8 py-3 text-sm tracking-widest hover:bg-emerald-800 transition-colors">
-            ご予約
-          </button>
-        </div>
+/* 夜 */
+#mark{background:var(--night);display:grid;gap:36px;align-items:center;padding-inline:0;padding-block:0 clamp(64px,9vw,120px)}
+#mark img{width:100%;max-height:92svh;object-fit:cover;object-position:50% 30%;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
+#mark p{margin-top:20px;max-width:32em}
+#me{background:var(--red)}
+#me .in{display:grid;gap:34px}
+#me p{max-width:32em}
+#me .btn{justify-self:start;background:var(--pale);color:var(--red);overflow-wrap:anywhere;padding-block:10px}
+#me .btn:hover{background:#fff}
 
-        {/* Mobile Toggle */}
-        <button className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-          {isMenuOpen ? <X className="text-zinc-900" /> : <Menu className={isScrolled ? 'text-zinc-900' : 'text-white'} />}
-        </button>
-      </div>
+/* 茶寮 */
+#web{background:#f3f0e4;color:#143a2c}
+#web .in{display:grid;gap:44px;align-items:center}
+#web p{margin:20px 0 28px;max-width:32em}
+#web .btn{background:#0b4a37;color:#f3f0e4}
+#web .btn:hover{background:#126148}
+.shots{position:relative;display:block;padding:0 0 9% 0}
+.shots img{height:auto;box-shadow:0 24px 50px -18px #143a2c80}
+.shots img+img{position:absolute;right:4%;bottom:0;width:23%;border:4px solid #f3f0e4}
+footer{background:var(--night);padding:28px max(5vw,20px);font-size:14px}
 
-      {/* Mobile Menu Overlay */}
-      {isMenuOpen && (
-        <div className="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center space-y-8 animate-in fade-in zoom-in duration-300">
-          <button className="absolute top-8 right-6" onClick={() => setIsMenuOpen(false)}>
-            <X size={32} />
-          </button>
-          {navLinks.map((link) => (
-            <a key={link.name} href={link.href} onClick={() => setIsMenuOpen(false)} className="text-2xl font-serif tracking-widest">
-              {link.name}
-            </a>
-          ))}
-          <button className="bg-emerald-900 text-white px-12 py-4 text-lg tracking-widest">
-            ご予約
-          </button>
-        </div>
-      )}
-    </nav>
-  );
+@media(min-width:820px){
+ header::after{background:linear-gradient(90deg,#33222fe6,#33222f59 52%,#33222f00)}
+ header div{inset:auto auto 14svh max(5vw,20px);max-width:52%}
+ #film .in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8%}
+ .pin{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:0 max(5vw,20px)}
+ .pin canvas{height:92svh;width:auto;aspect-ratio:9/16;order:2}
+ .say{position:static;background:none;padding:0}
+ .say h2{font-size:clamp(52px,6.6vw,96px)}
+ .say p{font-size:19px;margin-top:16px}
+ h1{font-size:clamp(48px,5.4vw,78px)}
+ #reel li{flex-basis:300px}
+ #mark{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6%;padding-block:0;padding-inline:0 max(5vw,20px)}
+ #mark img{height:100svh;max-height:none;-webkit-mask:linear-gradient(90deg,#000 70%,#0000);mask:linear-gradient(90deg,#000 70%,#0000)}
+ #web .in{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:7%}
+ #me .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.say li{transition:none;transform:none!important;filter:none}}
+</style>
+</head>
+<body>
+<header>
+ <video id="run" src="media/run.mp4" poster="media/run.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+ <div>
+  <h1>力は、<br>砂漠で<wbr>鍛えられる。</h1>
+  <p>AIクリエイター、JUN。<br>物語のある映像と、Webサイトをつくっています。</p>
+  <a class="btn" href="#film"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l11 7-11 7z"/></svg>CMを見る</a>
+ </div>
+</header>
+<main>
+<section id="film" class="band"><div class="in">
+ <div class="play">
+  <video id="cm" src="media/film.mp4" poster="media/poster.jpg" preload="none" playsinline></video>
+  <button id="go" type="button"><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M20 8l50 34-50 34z"/></svg>音を出して再生（74秒）</button>
+ </div>
+ <div>
+  <h2>馬が機械になり、<wbr>機械が車になる。</h2>
+  <p>砂漠を走る一頭の馬が、稲妻を浴び、機械の体で目覚める。燃えるエンジンを胸に駆け、体を折りたたんで一基のエンジンに変わり、やがて部品を集めて一台の車になる。意識を持って生まれてくる車を描いた、オリジナルのCMです。</p>
+  <dl>
+   <dt>物語・構成</dt><dd>オリジナル</dd>
+   <dt>音楽</dt><dd>オリジナル（Sunoで制作）</dd>
+   <dt>エンブレム</dt><dd>オリジナルデザイン</dd>
+   <dt>映像</dt><dd>生成AIで制作</dd>
+   <dt>形式</dt><dd>縦型、74秒</dd>
+  </dl>
+ </div>
+</div></section>
+
+<section id="turn" aria-label="エンジンが車へ変形する場面">
+ <div class="pin">
+  <canvas id="cv" width="720" height="1280" role="img" aria-label="砂漠のエンジンが、自ら部品を集めて赤い車へ変形していく"></canvas>
+  <div class="say"><ol id="say">
+   <li class="on"><h2>目覚める。</h2><p>エンジンの奥が、心臓のように赤く光る。</p></li>
+   <li><h2>呼び寄せる。</h2><p>赤い外装が、砂の上を自ら寄ってくる。</p></li>
+   <li><h2>融合する。</h2><p>骨組みと外装が噛み合い、ひとつの体になる。</p></li>
+   <li><h2>目を開く。</h2><p>光が宿り、車がこちらを見る。</p></li>
+  </ol></div>
+ </div>
+</section>
+
+<section id="story" class="band">
+ <div class="head"><h2>ひとつの命が、<wbr>姿を変えていく。</h2>
+  <div class="nav"><button id="pv" type="button" aria-label="前の場面"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M13 2l2 2-6 6 6 6-2 2-8-8z"/></svg></button><button id="nx" type="button" aria-label="次の場面"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7 2L5 4l6 6-6 6 2 2 8-8z"/></svg></button></div></div>
+ <ul id="reel" tabindex="0" aria-label="CMの場面">
+  <li><img src="media/s1.jpg" alt="夕日の砂漠を走る馬" loading="lazy">夕日の中を、馬が走る。</li>
+  <li><img src="media/s2.jpg" alt="胸のエンジンが燃え、目が赤く光る機械の馬" loading="lazy">稲妻を浴び、機械として目覚める。</li>
+  <li><img src="media/s3.jpg" alt="赤い稲妻をまとって走る機械の馬" loading="lazy">胸のエンジンを燃やし、駆ける。</li>
+  <li><img src="media/s4.jpg" alt="火花の中で装甲を開き、変形を始める馬" loading="lazy">光が弾け、体が折りたたまれる。</li>
+  <li><img src="media/s7.jpg" alt="赤く光るエンジンが砂に落ち、砂が広がる" loading="lazy">馬は、エンジンになった。</li>
+  <li><img src="media/s5.jpg" alt="砂漠で内側が赤く光るエンジン" loading="lazy">砂の上で、もう一度火が入る。</li>
+  <li><img src="media/s6.jpg" alt="ヘッドライトが光る赤い車" loading="lazy">車が、目を開く。</li>
+ </ul>
+</section>
+
+<section id="mark" class="band">
+ <img src="media/emblem.jpg" alt="金色の枠の中に赤い機械の馬の頭を描いたエンブレム" loading="lazy">
+ <div style="padding-inline:max(5vw,20px)"><h2>馬と機械を、<wbr>ひとつの紋章に。</h2><p>CMの最後に現れるエンブレムも、自分で考えたオリジナルです。変形するロボットの世界に着想を得て、赤い馬を金色の装甲で囲みました。</p></div>
+</section>
+
+<section id="web" class="band"><div class="in">
+ <a class="shots" href="suiha/" aria-label="茶寮 翠葉のサイトを開く"><img src="media/suiha-pc.jpg" width="1200" height="750" alt="茶寮 翠葉のトップページ。湯気の立つ茶器の写真に「一服の茶に、心を澄ます。」の文字" loading="lazy"><img src="media/suiha-sp.jpg" width="390" height="780" alt="スマートフォンで見た茶寮 翠葉" loading="lazy"></a>
+ <div><h2>茶寮 翠葉</h2><p>京都の茶寮をイメージしたWebサイトです。お茶の静けさが伝わるように、写真と余白で構成しました。</p><a class="btn" href="suiha/">サイトを見る</a></div>
+</div></section>
+
+<section id="me" class="band"><div class="in">
+ <div><h2>JUN</h2><p>AIクリエイター</p></div>
+ <div style="display:grid;gap:26px">
+  <p>CM映像やWebサイトなどを制作しています。物語も、音楽も、エンブレムも自分で考え、AIを使って形にしています。</p>
+  <a class="btn" href="https://forms.gle/hFADuxAqTe4R1Ft89" target="_blank" rel="noopener">お問い合わせ</a>
+ </div>
+</div></section>
+</main>
+<footer>© JUN</footer>
+<script>
+{
+const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cm=$('cm'),go=$('go'),run=$('run');
+if(still){run.removeAttribute('autoplay');run.pause()}
+go.onclick=()=>{go.hidden=true;go.style.display='none';cm.controls=true;cm.play().catch(()=>{});cm.focus()};
+cm.onended=()=>{go.style.display='';go.hidden=false;cm.controls=false;cm.load()};
+
+// スクロール量に合わせて、変形の65コマを描く
+const N=65,fr=[],turn=$('turn'),c=$('cv').getContext('2d'),li=[...$('say').children],cut=[0,.24,.42,.86];
+let last=-1,started=false;
+const best=i=>{for(let d=0;d<N;d++){for(const k of[i-d,i+d])if(fr[k]&&fr[k].complete&&fr[k].naturalWidth)return k}return-1};
+const draw=()=>{
+  const r=turn.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+  const k=best(Math.round(p*(N-1)));if(k>=0&&k!==last){c.drawImage(fr[k],0,0,720,1280);last=k}
+  let s=0;cut.forEach((v,i)=>{if(p>=v)s=i});li.forEach((e,i)=>{e.className=i===s?'on':i<s?'past':''});
 };
+const load=()=>{if(started)return;started=true;
+  const order=[...Array(N).keys()].sort((a,b)=>(a%8?1:0)-(b%8?1:0));
+  for(const i of order){const m=new Image;m.onload=draw;m.src='seq/'+String(i+1).padStart(2,'0')+'.jpg';fr[i]=m}};
+const near=new IntersectionObserver(e=>{if(e[0].isIntersecting)load()},{rootMargin:'150% 0px'});near.observe(turn);
+let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;draw()})},{passive:true});addEventListener('resize',draw);
 
-const SectionHeading = ({ subtitle, title, light = false }) => (
-  <div className="mb-16 text-center">
-    <p className={`text-xs tracking-[0.3em] uppercase mb-4 ${light ? 'text-emerald-200' : 'text-emerald-800 font-bold'}`}>
-      {subtitle}
-    </p>
-    <h2 className={`text-3xl md:text-4xl font-serif leading-relaxed ${light ? 'text-white' : 'text-zinc-800'}`}>
-      {title}
-    </h2>
-  </div>
-);
-
-const App = () => {
-  return (
-    <div className="min-h-screen bg-[#fdfcf8] text-zinc-800 selection:bg-emerald-100 selection:text-emerald-900 font-sans">
-      <Navbar />
-
-      {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-black/40 z-10" />
-        <div 
-          className="absolute inset-0 bg-cover bg-center transition-transform duration-[10s] scale-110 hover:scale-100"
-          style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&q=80&w=2000")' }}
-        />
-        <div className="relative z-20 text-center text-white px-4">
-          <p className="text-sm tracking-[0.5em] mb-6 animate-pulse">EST. 1892 / KYOTO</p>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif mb-12 leading-tight tracking-wider">
-            一服の茶に、<br />
-            心を澄ます。
-          </h1>
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6">
-            <button className="group flex items-center gap-3 border border-white/40 bg-white/10 backdrop-blur-sm px-10 py-4 hover:bg-white hover:text-zinc-900 transition-all duration-500">
-              <span className="tracking-[0.2em] text-sm font-medium">VIEW MENU</span>
-              <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform" />
-            </button>
-          </div>
-        </div>
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 hidden md:block">
-          <div className="w-px h-24 bg-gradient-to-b from-white to-transparent" />
-        </div>
-      </section>
-
-      {/* Philosophy Section */}
-      <section id="philosophy" className="py-32 px-6">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-20 items-center">
-            <div className="relative">
-              <div className="aspect-[4/5] overflow-hidden">
-                <img 
-                  src="https://images.unsplash.com/photo-1563450212267-02484439798a?auto=format&fit=crop&q=80&w=1000" 
-                  alt="Tea preparation" 
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                />
-              </div>
-              <div className="absolute -bottom-10 -right-10 hidden md:block w-64 h-80 overflow-hidden shadow-2xl border-4 border-[#fdfcf8]">
-                <img 
-                  src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&q=80&w=600" 
-                  alt="Detail" 
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                />
-              </div>
-            </div>
-            <div className="space-y-8">
-              <SectionHeading subtitle="Philosophy" title="伝統と革新の調和" />
-              <p className="leading-loose text-zinc-600">
-                明治二十五年、京都の地で創業した翠葉。私たちが守り続けてきたのは、茶葉一葉に込められた自然の恵みと、それを受け止める人の心です。<br /><br />
-                時代が移ろい、生活の様式が変わっても、一杯の茶がもたらす「静寂」の価値は変わりません。伝統的な茶の湯の精神を大切にしながら、現代の日常に馴染む、新しいお茶の愉しみ方を提案します。
-              </p>
-              <a href="#" className="inline-flex items-center gap-2 text-emerald-900 font-bold tracking-widest text-sm group">
-                READ OUR STORY 
-                <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Menu Highlight Section */}
-      <section id="menu" className="py-32 bg-zinc-900 text-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <SectionHeading subtitle="Seasonal Collection" title="旬を味わう、翠葉のお品書き" light />
-          
-          <div className="grid md:grid-cols-3 gap-12">
-            {[
-              { 
-                name: '極み抹茶「千代の昔」', 
-                desc: '石臼で丁寧に挽きあげた、芳醇な香りと甘みが特徴の最高級抹茶。',
-                price: '¥1,800',
-                img: 'https://images.unsplash.com/photo-1515696955266-4f67e13219e8?auto=format&fit=crop&q=80&w=800'
-              },
-              { 
-                name: '季節の主菓子セット', 
-                desc: '二十四節気に合わせた職人手作りの生菓子と、お好みの日本茶を。',
-                price: '¥2,400',
-                img: 'https://images.unsplash.com/photo-1582722427702-8373ee9f925b?auto=format&fit=crop&q=80&w=800'
-              },
-              { 
-                name: '抹茶アフォガート', 
-                desc: '濃厚なバニラアイスに、その場で点てた濃茶をかけて。',
-                price: '¥1,500',
-                img: 'https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&q=80&w=800'
-              }
-            ].map((item, i) => (
-              <div key={i} className="group cursor-pointer">
-                <div className="aspect-square overflow-hidden mb-6 relative">
-                  <img 
-                    src={item.img} 
-                    alt={item.name} 
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100"
-                  />
-                  <div className="absolute bottom-4 right-4 bg-white/10 backdrop-blur-md px-4 py-2 text-xs">
-                    {item.price}
-                  </div>
-                </div>
-                <h3 className="text-xl font-serif mb-3 tracking-wide">{item.name}</h3>
-                <p className="text-sm text-zinc-400 leading-relaxed mb-4">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Location / Reservation CTA */}
-      <section id="space" className="py-32 px-6">
-        <div className="max-w-4xl mx-auto text-center border border-zinc-200 p-12 md:p-24 relative bg-white shadow-sm overflow-hidden">
-          <div className="absolute top-0 left-0 w-2 h-full bg-emerald-900" />
-          <SectionHeading subtitle="Experience" title="至福のひとときを、ご予約で" />
-          <p className="text-zinc-600 mb-12 max-w-2xl mx-auto leading-loose">
-            都会の喧騒を離れ、静謐な空間で、点てたてのお茶をお愉しみいただけます。<br />
-            茶席のご予約は二ヶ月前より承っております。
-          </p>
-          
-          <div className="grid md:grid-cols-2 gap-8 mb-12 text-left max-w-xl mx-auto">
-            <div className="flex items-start gap-4">
-              <Clock className="text-emerald-900 shrink-0" size={20} />
-              <div>
-                <h4 className="font-bold text-sm mb-1">営業時間</h4>
-                <p className="text-sm text-zinc-500">11:00 — 18:00 (L.O. 17:30)</p>
-                <p className="text-sm text-zinc-500 italic">定休日：火曜日</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-4">
-              <MapPin className="text-emerald-900 shrink-0" size={20} />
-              <div>
-                <h4 className="font-bold text-sm mb-1">所在地</h4>
-                <p className="text-sm text-zinc-500">京都府京都市東山区祇園町...</p>
-                <p className="text-sm text-zinc-500 underline cursor-pointer hover:text-emerald-800">Google Mapsで見る</p>
-              </div>
-            </div>
-          </div>
-
-          <button className="bg-emerald-900 text-white px-16 py-5 tracking-[0.2em] font-medium hover:bg-emerald-800 transition-all transform hover:-translate-y-1 shadow-lg shadow-emerald-900/20">
-            茶席の空き状況を確認する
-          </button>
-        </div>
-      </section>
-
-      {/* Online Shop Banner */}
-      <section id="shop" className="py-20 bg-emerald-900 text-white overflow-hidden relative">
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-10">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-serif mb-4">翠葉の味を、ご自宅で。</h2>
-              <p className="text-emerald-100/80 mb-0">厳選した茶葉、茶菓子をオンラインストアでお求めいただけます。</p>
-            </div>
-            <button className="flex items-center gap-3 bg-white text-emerald-900 px-10 py-4 font-bold tracking-widest hover:bg-zinc-100 transition-colors">
-              <ShoppingBag size={20} />
-              ONLINE STORE
-            </button>
-          </div>
-        </div>
-        <div className="absolute top-0 right-0 opacity-10 -translate-y-1/2 translate-x-1/2 scale-150 pointer-events-none">
-           {/* Decorative SVG pattern */}
-           <svg width="400" height="400" viewBox="0 0 100 100">
-             <circle cx="50" cy="50" r="45" fill="none" stroke="white" strokeWidth="0.5" />
-             <path d="M50 5 L50 95 M5 50 L95 50" stroke="white" strokeWidth="0.5" />
-           </svg>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-white py-20 px-6 border-t border-zinc-100">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-4 gap-12 mb-20">
-            <div className="col-span-2">
-              <div className="text-2xl font-serif tracking-widest mb-8">茶寮 翠葉</div>
-              <p className="text-sm text-zinc-500 leading-relaxed max-w-sm mb-8">
-                一杯のお茶を通じて、日々の暮らしに余白を。<br />
-                私たちは茶文化の継承と、新しい価値の創造に努めています。
-              </p>
-              <div className="flex gap-4">
-                <div className="w-10 h-10 border border-zinc-200 rounded-full flex items-center justify-center hover:bg-zinc-50 transition-colors cursor-pointer text-zinc-600">
-                  <Instagram size={18} />
-                </div>
-              </div>
-            </div>
-            <div>
-              <h4 className="font-bold text-xs tracking-[0.2em] uppercase mb-6">Explore</h4>
-              <ul className="space-y-4 text-sm text-zinc-500">
-                <li><a href="#" className="hover:text-emerald-900 transition-colors">Philosophy</a></li>
-                <li><a href="#" className="hover:text-emerald-900 transition-colors">Sitemap</a></li>
-                <li><a href="#" className="hover:text-emerald-900 transition-colors">Press</a></li>
-                <li><a href="#" className="hover:text-emerald-900 transition-colors">Recruit</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-bold text-xs tracking-[0.2em] uppercase mb-6">Support</h4>
-              <ul className="space-y-4 text-sm text-zinc-500">
-                <li><a href="#" className="hover:text-emerald-900 transition-colors">Contact</a></li>
-                <li><a href="#" className="hover:text-emerald-900 transition-colors">FAQ</a></li>
-                <li><a href="#" className="hover:text-emerald-900 transition-colors">Privacy Policy</a></li>
-                <li><a href="#" className="hover:text-emerald-900 transition-colors">Official Blog</a></li>
-              </ul>
-            </div>
-          </div>
-          <div className="text-[10px] text-zinc-400 tracking-widest text-center border-t border-zinc-100 pt-10">
-            © 2024 SARYO SUIHA. ALL RIGHTS RESERVED.
-          </div>
-        </div>
-      </footer>
-    </div>
-  );
-};
-
-export default App;
+const reel=$('reel'),by=d=>reel.scrollBy({left:d*(reel.children[0].offsetWidth+16),behavior:still?'auto':'smooth'});
+$('pv').onclick=()=>by(-1);$('nx').onclick=()=>by(1);
+reel.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();by(1)}if(e.key==='ArrowLeft'){e.preventDefault();by(-1)}};
+}
+</script>
+</body>
+</html>
